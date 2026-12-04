@@ -288,8 +288,15 @@ let g:gutentags_update_on_write = 1
 " 指定一些项目根目录不生成 tags/gtags
 let g:gutentags_exclude_project_root = ['.git', 'node_modules', 'build', 'temp', 'output']
 " 忽略的目录和文件
+" find . -type f -not -path '*/.git/*' 2>/dev/null | while IFS= read -r f; do timeout 8 ctags -f /dev/null "$f" >/dev/null 2>&1; [ $? -eq 124 ] && echo "ctags卡死需要跳过的文件: $f"; done
 let g:gutentags_ctags_exclude = [
-    \ 'build', 'bin', 'obj', '.git', '.svn', 'node_modules', 'output', 'out']
+    \ 'build', 'bin', 'obj', '.git', '.svn', 'node_modules', 'output', 'out',
+    \ 'Kconfig']
+" 注意：设置本项后 g:gutentags_ctags_exclude 对 ctags 不再生效（已不走递归），
+" 排除范围改由下面这条命令控制；要加/减文件类型就改这里的 -iname 列表。
+" let g:gutentags_file_list_command = 'find . -type f -not -path "*/.git/*" \( -iname "*.[ch]" -o -iname "*.cpp" -o -iname "*.cc" -o -iname "*.cxx" -o -iname "*.c++" -o -iname "*.hpp"
+"     -o -iname "*.hh" -o -iname "*.hxx" -o -iname "*.inl" -o -iname "*.ipp" -o -iname "*.tcc" -o -iname "*.m" -o -iname "*.mm" -o -iname "*.cu" -o -iname "*.cuh" -o -iname "*.proto" -o
+"     -iname "*.go" -o -iname "*.py" -o -iname "*.pyi" -o -iname "*.rs" -o -iname "*.s" -o -iname "*.asm" \)'
 " 强制 <C-]> 使用 ctags，不使用 cscope
 nnoremap <C-]> g<C-]>
 nnoremap <C-LeftMouse> g<C-]>
