@@ -64,6 +64,8 @@ Plug 'skywind3000/vim-auto-popmenu'
 " Plug 'skywind3000/vim-preview'
 " git信息管理
 Plug 'rhysd/git-messenger.vim'
+" 支持 OSC52 复制粘贴
+" Plug 'ojroques/vim-oscyank', {'branch': 'main'}
 call plug#end()
 
 
@@ -651,3 +653,9 @@ let g:apc_enable_tab = get(g:, 'apc_enable_tab', 0)   " not remap tab
 let g:git_messenger_floating_win_border = 'single'
 " none:简略 current:当前差异 all:全部差异
 " let g:git_messenger_include_diff = "current"
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" vim-oscyank setting
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" 普通 y/yiw/yy（无名寄存器）时，通过 OSC52 把内容送进 Windows 剪贴板
+" autocmd TextYankPost * if v:event.operator is 'y' && v:event.regname is '' | execute 'OSCYankRegister "' | endif
