@@ -59,6 +59,15 @@ Plug 'honza/vim-snippets'
 Plug 'bronson/vim-trailing-whitespace'
 " 实时代码格式化
 Plug 'skywind3000/vim-rt-format'
+if v:version >= 800
+    " 异步补全框架 + 两个源（buffer 词 / 全工程 tags）
+    Plug 'prabirshrestha/asyncomplete.vim'
+    Plug 'prabirshrestha/asyncomplete-buffer.vim'
+    Plug 'prabirshrestha/asyncomplete-tags.vim'
+else
+    " 超轻量级代码补全系统
+    Plug 'skywind3000/vim-auto-popmenu'
+endif
 " 超轻量级代码补全系统
 Plug 'skywind3000/vim-auto-popmenu'
 " Plug 'skywind3000/vim-preview'
@@ -642,9 +651,34 @@ let g:rtformat_auto = 1
 " cr与rt-format冲突
 let g:apc_cr_confirm = 1
 " 设定需要生效的文件类型，如果是 "*" 的话，代表所有类型
-let g:apc_enable_ft = {'text':1, 'markdown':1, 'php':1, 'c':1, 'cpp':1, 'h':1}
+" let g:apc_enable_ft = {'text':1, 'markdown':1, 'php':1, 'c':1, 'cpp':1, 'h':1}
 let g:apc_min_length = 3
 let g:apc_enable_tab = get(g:, 'apc_enable_tab', 0)   " not remap tab
+
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" asyncomplete setting
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+let g:asyncomplete_min_chars = 3          " 打满 3 个字符才弹，同原 apc_min_length
+let g:asyncomplete_auto_popup = 1
+let g:asyncomplete_auto_completeopt = 0   " completeopt 已在上面设好，不让插件改
+
+augroup asyncomplete_config
+    autocmd!
+    " 当前及已打开 buffer 的词
+    autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#buffer#get_source_options({
+        \ 'name': 'buffer',
+        \ 'allowlist': ['*'],
+        \ 'completor': function('asyncomplete#sources#buffer#completor'),
+        \ }))
+    " 全工程 tags（gutentags 生成的符号库）；max_file_size=-1 不限大小（默认 50MB 会跳过大 tags）
+    autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#tags#get_source_options({
+        \ 'name': 'tags',
+        \ 'allowlist': ['c', 'cpp'],
+        \ 'completor': function('asyncomplete#sources#tags#completor'),
+        \ 'config': {'max_file_size': -1},
+        \ }))
+ augroup END
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
