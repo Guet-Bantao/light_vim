@@ -4,8 +4,8 @@
 "       https://github.com/Guet-Bantao/vim_config
 "
 " Maintainer:Bantao
-" Version: 5.1
-" Last Change: 2025/11/24 09:17:57
+" Version: 5.2
+" Last Change: 2026/12/22 09:17:57
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 call plug#begin('~/.vim/plugged')
 Plug 'mhinz/vim-startify'
@@ -346,6 +346,8 @@ let g:gutentags_plus_switch = 1
 let g:gutentags_ctags_extra_args = ['--fields=+niazS']
 let g:gutentags_ctags_extra_args += ['--c++-kinds=+px']
 let g:gutentags_ctags_extra_args += ['--c-kinds=+px']
+let g:gutentags_ctags_extra_args += ['--sort=foldcase'] " 注意：同一文件内仅大小写不同的符号会被合并
+" set tagcase=match " tag查找区分大小写，使用二分查找提速
 
 if g:use_universal_ctags
 " 如果使用 universal ctags 需要增加下面，老的 Exuberant-ctags 不能加
